@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #0D0D0D;
+    color: #F0F0F5;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1A1A2E 50%, #16213E 100%);
+    background-attachment: fixed;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #F5A623 #1A1A2E;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #1A1A2E;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #F5A623;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #FFC961;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass backdrop-blur-md border border-white/10 rounded-xl shadow-card;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:shadow-hover hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-gold-gradient text-cinema-bg font-semibold px-6 py-2.5 rounded-lg 
+           transition-all duration-300 hover:shadow-gold hover:scale-[1.02] 
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border border-cinema-gold/50 text-cinema-gold font-medium px-6 py-2.5 rounded-lg
+           transition-all duration-300 hover:bg-cinema-gold/10 hover:border-cinema-gold;
+  }
+
+  .btn-danger {
+    @apply bg-cinema-error/90 text-white font-medium px-6 py-2.5 rounded-lg
+           transition-all duration-300 hover:bg-cinema-error;
+  }
+
+  .input-field {
+    @apply bg-cinema-bg-secondary/50 border border-white/10 rounded-lg px-4 py-2.5
+           text-cinema-text placeholder-cinema-text-secondary outline-none
+           transition-all duration-300 focus:border-cinema-gold/50 focus:ring-1 focus:ring-cinema-gold/30;
+  }
+
+  .badge {
+    @apply px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-cinema-success/20 text-cinema-success;
+  }
+
+  .badge-warning {
+    @apply badge bg-cinema-gold/20 text-cinema-gold;
+  }
+
+  .badge-error {
+    @apply badge bg-cinema-error/20 text-cinema-error;
+  }
+
+  .badge-info {
+    @apply badge bg-cinema-info/20 text-blue-400;
+  }
+
+  .page-header {
+    @apply mb-6;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-cinema-text font-outfit;
+  }
+
+  .page-subtitle {
+    @apply text-cinema-text-secondary mt-1;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-cinema-text font-outfit mb-4;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-cinema-text-secondary
+           transition-all duration-300 hover:bg-white/5 hover:text-cinema-text;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-cinema-gold/15 text-cinema-gold border-l-2 border-cinema-gold;
+  }
+
+  .table-header {
+    @apply text-left text-sm font-medium text-cinema-text-secondary uppercase tracking-wider px-4 py-3;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-cinema-text;
+  }
+
+  .table-row {
+    @apply border-t border-white/5 hover:bg-white/5 transition-colors;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .content-auto {
+    content-visibility: auto;
+  }
+}
